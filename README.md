@@ -17,18 +17,17 @@ made continuous. Any corner, any slope, five responses, as an insert on any flow
 
 Out flow `<source>.Filtered`.
 
-**DSP** ([`rust/`](rust), crate `wbs-variable-filter`, no dependency but serde_json): the analogue prototypes (Butterworth
+**DSP** ([`rust/`](rust), crate `wbs-variable-filter`; its sections are [Ward-Beck-Plugin-Core](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core) `filter-design` (`wbs-filter-design`, shared by the equalisers and the crossover, since no module repo imports another): the analogue prototypes (Butterworth
 poles in closed form, Bessel poles as the roots of the reverse Bessel polynomial normalised to −3 dB, Linkwitz-Riley as a
 Butterworth squared), one section per pole pair, f64 coefficients and state (a 48 dB/oct cut at 10 Hz is stable). HP and
 LP sections are **magnitude-matched** (`matched.rs`: the prototype's poles by z = e^sT, the numerator fitted to the
 prototype at DC, the section's frequency and Nyquist), so a cut at 12.5 kHz reads like its prototype at 16 kHz too; the
 plain bilinear sections (`proto::design`) stay for the crossover, where a low and a high pass must sum to an all-pass.
-`rbj.rs` holds the bell, shelf, notch and band-pass sections (the M462 family's `eq.rs`) that the Parametric EQ, Graphic
-EQ and Crossover modules build on. The insert's JSON settings are `insert.rs`; Ward-Beck-Plugin-Core `inserts`
+`rbj.rs` there holds the bell, shelf, notch and band-pass sections (the M462 family's `eq.rs`). The insert's JSON settings are `insert.rs`; Ward-Beck-Plugin-Core `inserts`
 (`repo_modules.rs`) takes the crate by git URL and lists it as the insert `M464V`.
 
 **Face** ([`web/M464V.ts`](web/M464V.ts)): drawn and driven by the XTM's `src/modules/insert-rack.ts`; the FILTERS rack
-(Filters.WBSps.ca) puts four in rack 4.
+(the XTM's `src/views/filters-view.ts`) puts four in rack 4.
 
 Test procedure and link check: [TEST.md](TEST.md).
 

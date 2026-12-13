@@ -16,3 +16,4 @@ publish = false
 
 [dependencies]
 serde_json = "1"
+wbs-filter-design = { git = "https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core" }
