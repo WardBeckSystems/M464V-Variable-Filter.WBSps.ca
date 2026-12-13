@@ -1,0 +1,18 @@
+# Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca).
+# The M464V Variable Filter's DSP: analogue prototypes (Butterworth, Bessel, Linkwitz-Riley), cascaded biquads by the
+# bilinear transform or magnitude-matched, the M462 family's bell / shelf sections, and the insert's JSON settings. Its own workspace: the Ward-Beck
+# Plugin-Core inserts (wbs-inserts) take it by git URL (WBSps.ca/.cargo/config.toml points it at the local clone), and
+# the Parametric EQ, Graphic EQ and Crossover modules build on its sections.
+#   cargo test     (in this folder)
+[package]
+name = "wbs-variable-filter"
+version = "26.12.13"
+edition = "2021"
+license = "Apache-2.0"
+description = "Ward-Beck M464V Variable Filter: HP / LP / BP / notch / all-pass, Butterworth / Bessel / Linkwitz-Riley, 6-48 dB/oct"
+publish = false
+
+[workspace]
+
+[dependencies]
+serde_json = "1"
