@@ -10,7 +10,7 @@
 //! hz       10 … 22000, the corner or the centre
 //! width    0.05 … 4 octaves (BP / notch)
 //! ```
-//! Meters: `order` (the poles running, 0 while out) — the face's screen shows it.
+//! Meters: `lamp` (IN), `order` (the poles running, 0 while out).
 
 use crate::proto::Family;
 use crate::{Response, Settings, VariableFilter};
@@ -77,7 +77,8 @@ impl M464V {
         Ok(())
     }
 
-    /// Gives the meters: `order`, the poles running (0 while out). Why: the screen shows what the slope became.
+    /// Gives the meters: `lamp` (IN lit), `order` (the poles running, 0 while out). Why: the face's IN lamp; the
+    /// order says what a slope became (a Linkwitz-Riley 18 runs 4).
     pub fn meters(&self) -> Value {
         let s = self.filter.settings();
         let order = match s.response {
@@ -85,7 +86,7 @@ impl M464V {
             Response::Notch => s.slope_db.div_ceil(12) * 2,
             _ => s.family.order(s.slope_db) as u32,
         };
-        json!({"order": if self.on { order } else { 0 }})
+        json!({"lamp": self.on, "order": if self.on { order } else { 0 }})
     }
 }
 
