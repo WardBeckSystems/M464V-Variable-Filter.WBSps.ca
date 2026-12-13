@@ -13,7 +13,7 @@
 //! Meters: `lamp` (IN), `order` (the poles running, 0 while out).
 
 use crate::proto::Family;
-use crate::{Response, Settings, VariableFilter};
+use crate::{Response, VariableFilter};
 use serde_json::{json, Map, Value};
 
 /// The M464V insert. Why: the Tap runs it on any flow, 1 … 64 channels.
