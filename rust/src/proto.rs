@@ -143,10 +143,11 @@ fn roots(p: &[f64]) -> Vec<C> {
     z
 }
 
-/// Gives the poles of the low-pass prototype of `family`, order `n` (1 … 8; a Linkwitz-Riley's even), normalised as
-/// the module says (Butterworth / Bessel −3 dB at 1 rad/s, Linkwitz-Riley −6 dB). Why: each pair becomes a section.
+/// Gives the poles of the low-pass prototype of `family`, order `n` (1 … 16, a Bessel 1 … 8; a Linkwitz-Riley's
+/// even), normalised as the module says (Butterworth / Bessel −3 dB at 1 rad/s, Linkwitz-Riley −6 dB). Why: each pair
+/// becomes a section; the M418 Crossover's ways go to 96 dB/oct (order 16).
 pub fn poles(family: Family, n: usize) -> Vec<C> {
-    let n = n.clamp(1, 8);
+    let n = n.clamp(1, if family == Family::Bessel { 8 } else { 16 });
     let butter = |n: usize| -> Vec<C> {
         (1..=n)
             .map(|k| {
