@@ -1,6 +1,6 @@
 # Variable-Filter.WBSps.ca
 
-The **M464V Variable Filter** of the Ward-Beck XTM (PROCESSING → FILTERS, rack 4): the M464 High Pass Low Pass Filter
+The **M464V Variable Filter** of the Ward-Beck XTM (PROCESSING → FILTERS, bucket 4): the M464 High Pass Low Pass Filter
 made continuous. Any corner, any slope, five responses, as an insert on any flow (1 … 64 channels) run by the
 [Ward-Beck Audio Tap](https://github.com/WardBeckSystems/Ward-Beck-Audio-Tap). From the DSP Modules Audit of 2026-12-13
 (2026\|59), issue [XTM.WBSps.ca#124](https://github.com/WardBeckSystems/XTM.WBSps.ca/issues/124) (was FLT-1).
@@ -26,8 +26,8 @@ plain bilinear sections (`proto::design`) stay for the crossover, where a low an
 `rbj.rs` there holds the bell, shelf, notch and band-pass sections (the M462 family's `eq.rs`). The insert's JSON settings are `insert.rs`; Ward-Beck-Plugin-Core `inserts`
 (`repo_modules.rs`) takes the crate by git URL and lists it as the insert `M464V`.
 
-**Face** ([`web/M464V.ts`](web/M464V.ts)): drawn and driven by the XTM's `src/modules/insert-rack.ts`; the FILTERS rack
-(the XTM's `src/views/filters-view.ts`) puts four in rack 4.
+**Face** ([`web/M464V.ts`](web/M464V.ts)): drawn and driven by the XTM's `src/modules/insert-rack.ts`; the FILTERS bucket
+(the XTM's `src/views/filters-view.ts`) puts four in bucket 4.
 
 Test procedure and link check: [TEST.md](TEST.md).
 
