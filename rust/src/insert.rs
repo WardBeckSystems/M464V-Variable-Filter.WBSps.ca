@@ -18,7 +18,9 @@ use serde_json::{json, Map, Value};
 
 /// The M464V insert. Why: the Tap runs it on any flow, 1 … 64 channels.
 pub struct M464V {
+    /// IN: false is straight through.
     pub on: bool,
+    /// The filter that runs while IN.
     pub filter: VariableFilter,
 }
 

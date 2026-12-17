@@ -51,7 +51,9 @@ impl Response {
 /// The controls of the filter.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Settings {
+    /// high pass, low pass, band pass, notch or all-pass
     pub response: Response,
+    /// Butterworth, Bessel or Linkwitz-Riley (the ALIGN knob)
     pub family: Family,
     /// 6 … 48 dB/oct in steps of 6
     pub slope_db: u32,
@@ -140,6 +142,7 @@ impl VariableFilter {
         VariableFilter { settings: settings.clamped(), rate: 0, cascade: Cascade::new(MAX_SECTIONS) }
     }
 
+    /// Gives the settings that run now. Why: the insert reads them back as JSON.
     pub fn settings(&self) -> Settings {
         self.settings
     }

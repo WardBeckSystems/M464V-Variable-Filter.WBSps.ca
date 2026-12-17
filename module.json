@@ -1,0 +1,24 @@
+{
+  "modules": [
+    {
+      "model": "M464V",
+      "name": "Variable Filter",
+      "does": "ANY CORNER, ANY SLOPE, FIVE FILTER TYPES",
+      "view": "filters",
+      "archive": null,
+      "from": "M464",
+      "core": { "repo": "WardBeckSystems/Variable-Filter.WBSps.ca", "path": "rust/src", "crate": "wbs-variable-filter" },
+      "engine": { "plugin": "racks", "device": "M464V.*" },
+      "io": { "in": "audio", "out": "audio" },
+      "guide": [
+        "PUSH the bottom screw to open RECEIVER.",
+        "PICK the source at RECEIVER.",
+        "PUSH FLT until its lamp lights.",
+        "SET TYPE to HP to cut the lows.",
+        "TURN FREQ until the screen shows the corner.",
+        "TURN dB/oct up for a steeper cut.",
+        "LISTEN: the lows go."
+      ]
+    }
+  ]
+}

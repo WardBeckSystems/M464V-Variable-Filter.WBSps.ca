@@ -2,7 +2,8 @@
 
 ## Automated
 
-DSP, in [`rust/`](rust): `cargo test --release` (18 tests). The known answers:
+DSP, in [`rust/`](rust): `cargo test --release` (8 tests). The tests of the poles, the corners, `rbj` and `matched`
+are in Ward-Beck-Plugin-Core: `cargo test -p wbs-filter-design`. The known answers:
 
 | Test | Holds |
 |---|---|
@@ -35,7 +36,7 @@ It runs what [test/module-test.json](test/module-test.json) lists: links, the XT
 
 ## By hand
 
-Start the Audio Tap (`http://localhost:8467`) and open the XTM, PROCESSING → FILTERS, rack 4.
+Start the Audio Tap (`http://localhost:8467`) and open the XTM, PROCESSING → FILTERS, bucket 4.
 
 1. On an M464V pick a flow on the RECEIVER (the screw below the module); its output `<source>.Filtered` appears.
 2. HP, BW, 24 dB/oct, 80 Hz: rumble on a field mic goes, the voice stays.
