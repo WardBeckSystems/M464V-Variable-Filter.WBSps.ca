@@ -23,6 +23,14 @@ made continuous. Any corner, any slope, five responses, as an insert on any flow
 <img src="docs/bucket.png" alt="The whole bucket: FILTERS in the XTM" width="100%">
 <!-- /made:bucket -->
 
+## Its board
+
+<!-- made:board -->
+Hold the model number M464V for 0.6 s: the board opens.
+
+<img src="docs/pcb.png" alt="The board: IN, GUIDE, CIRCUIT, SETTINGS, OUT" width="100%">
+<!-- /made:board -->
+
 ## How to use
 
 <!-- made:use -->
@@ -250,7 +258,7 @@ node tools/module-test.mjs Variable-Filter.WBSps.ca
 
 ## DSP
 
-[`rust/`](rust), crate `wbs-variable-filter`. Its sections are [Ward-Beck-Plugin-Core](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core) `filter-design` (`wbs-filter-design`), shared by the equalisers and the crossover, since no module repo imports another: the analogue prototypes (Butterworth
+[`rust/`](rust/Cargo.toml), crate `wbs-variable-filter`. Its sections are [Ward-Beck-Plugin-Core](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core) `filter-design` (`wbs-filter-design`), shared by the equalisers and the crossover, since no module repo imports another: the analogue prototypes (Butterworth
 poles in closed form, Bessel poles as the roots of the reverse Bessel polynomial normalised to −3 dB, Linkwitz-Riley as a
 Butterworth squared), one section per pole pair, f64 coefficients and state (a 48 dB/oct cut at 10 Hz is stable). HP and
 LP sections are **magnitude-matched** (`matched.rs`: the prototype's poles by z = e^sT, the numerator fitted to the
