@@ -74,7 +74,7 @@ Out flow `<source>.Filtered`.
 | M464V | in | any MXL flow (RECEIVER) | 1 … 64 | the rate of the flow |
 | M464V | out | `wbs-rack-m464v`, named `<source>.Filtered` | as the input | as the input |
 
-Control by a protocol: each line of [Parameters](#parameters) has the same path in NMOS IS-12, NMOS IS-07 (a tally), Ember+ and SMPTE ST 2138. By RPC, `racks/m464v/slope` is `GetRacksM464vSlope` and `SetRacksM464vSlope`.
+Control by a protocol: each line of [Parameters](#parameters) has the same path in NMOS IS-12, NMOS IS-07 (a tally), Ember+ and SMPTE ST 2138. By RPC, `racks/m464v/slope` is `GetRacksM464vSlope` and `SetRacksM464vSlope`; by OSC, the address `/racks/m464v/slope`.
 <!-- /made:io -->
 
 ## API
