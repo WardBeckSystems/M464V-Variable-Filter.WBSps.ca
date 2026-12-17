@@ -7,7 +7,7 @@
       "view": "filters",
       "archive": null,
       "from": "M464",
-      "core": { "repo": "WardBeckSystems/Variable-Filter.WBSps.ca", "path": "rust/src", "crate": "wbs-variable-filter" },
+      "core": { "repo": "WardBeckSystems/M464V-Variable-Filter.WBSps.ca", "path": "rust/src", "crate": "wbs-variable-filter" },
       "engine": { "plugin": "racks", "device": "M464V.*" },
       "io": { "in": "audio", "out": "audio" },
       "guide": [

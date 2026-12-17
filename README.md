@@ -1,9 +1,9 @@
-# Variable-Filter.WBSps.ca
+# M464V-Variable-Filter.WBSps.ca
 
 <!-- made:top -->
 | Module | What it does | Live module | Archive document | Core code |
 |---|---|---|---|---|
-| **M464V Variable Filter** | ANY CORNER, ANY SLOPE, FIVE FILTER TYPES | [#filters-4](https://xtm.wbsps.ca/#filters-4) | new; from [M464](https://github.com/WardBeckSystems/MODULES.FILTERS.M464-High-Pass-Low-Pass-Filter) | [wbs-variable-filter](https://github.com/WardBeckSystems/Variable-Filter.WBSps.ca/tree/main/rust/src) |
+| **M464V Variable Filter** | ANY CORNER, ANY SLOPE, FIVE FILTER TYPES | [#filters-4](https://xtm.wbsps.ca/#filters-4) | new; from [M464](https://github.com/WardBeckSystems/MODULES.FILTERS.M464-High-Pass-Low-Pass-Filter) | [wbs-variable-filter](https://github.com/WardBeckSystems/M464V-Variable-Filter.WBSps.ca/tree/main/rust/src) |
 <!-- /made:top -->
 
 The **M464V Variable Filter** of the Ward-Beck XTM (PROCESSING → FILTERS, bucket 4): the M464 High Pass Low Pass Filter
@@ -149,7 +149,7 @@ All of them, with their values now: `GET /api/params`.
 <!-- made:hooks -->
 ### DSP and engine
 
-Crate [`wbs-variable-filter`](https://github.com/WardBeckSystems/Variable-Filter.WBSps.ca/tree/main/rust/src). The code states no latency.
+Crate [`wbs-variable-filter`](https://github.com/WardBeckSystems/M464V-Variable-Filter.WBSps.ca/tree/main/rust/src). The code states no latency.
 
 | Public item | What it does |
 |---|---|
@@ -193,7 +193,7 @@ In `Cargo.toml`:
 
 ```toml
 [dependencies]
-wbs-variable-filter = { git = "https://github.com/WardBeckSystems/Variable-Filter.WBSps.ca" }
+wbs-variable-filter = { git = "https://github.com/WardBeckSystems/M464V-Variable-Filter.WBSps.ca" }
 ```
 
 The example [rust/examples/use_it.rs](rust/examples/use_it.rs):
