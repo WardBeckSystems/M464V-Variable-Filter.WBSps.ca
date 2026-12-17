@@ -11,13 +11,13 @@
       "engine": { "plugin": "racks", "device": "M464V.*" },
       "io": { "in": "audio", "out": "audio" },
       "guide": [
-        "PUSH the bottom screw. PICK the source.",
+        "PUSH the bottom screw.",
+        "PICK the source at RECEIVER.",
         "PUSH the screw again to close it.",
         "PUSH FLT until its lamp lights.",
-        "SET TYPE to HP to cut the lows.",
         "TURN FREQ until the screen shows the corner.",
         "TURN dB/oct up for a steeper cut.",
-        "LISTEN at an M470W: PICK the .Filtered flow."
+        "LISTEN to the .Filtered flow at an M470W."
       ]
     }
   ]

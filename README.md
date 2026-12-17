@@ -36,13 +36,13 @@ Hold the model number M464V for 0.6 s: the board opens.
 <!-- made:use -->
 Open the XTM at [#filters-4](https://xtm.wbsps.ca/#filters-4). The [Ward-Beck Audio Tap](https://github.com/WardBeckSystems/Ward-Beck-Audio-Tap) must run on the same computer.
 
-1. PUSH the bottom screw. PICK the source.
-2. PUSH the screw again to close it.
-3. PUSH FLT until its lamp lights.
-4. SET TYPE to HP to cut the lows.
+1. PUSH the bottom screw.
+2. PICK the source at RECEIVER.
+3. PUSH the screw again to close it.
+4. PUSH FLT until its lamp lights.
 5. TURN FREQ until the screen shows the corner.
 6. TURN dB/oct up for a steeper cut.
-7. LISTEN at an M470W: PICK the .Filtered flow.
+7. LISTEN to the .Filtered flow at an M470W.
 <!-- /made:use -->
 
 | Job | TYPE | ALIGN | dB/oct | FREQ |
