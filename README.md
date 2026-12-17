@@ -1,11 +1,41 @@
 # Variable-Filter.WBSps.ca
 
+<!-- made:top -->
+| Module | What it does | Live module | Archive document | Core code |
+|---|---|---|---|---|
+| **M464V Variable Filter** | ANY CORNER, ANY SLOPE, FIVE FILTER TYPES | [#filters-4](https://xtm.wbsps.ca/#filters-4) | new; from [M464](https://github.com/WardBeckSystems/MODULES.FILTERS.M464-High-Pass-Low-Pass-Filter) | [wbs-variable-filter](https://github.com/WardBeckSystems/Variable-Filter.WBSps.ca/tree/main/rust/src) |
+<!-- /made:top -->
+
 The **M464V Variable Filter** of the Ward-Beck XTM (PROCESSING → FILTERS, bucket 4): the M464 High Pass Low Pass Filter
 made continuous. Any corner, any slope, five responses, as an insert on any flow (1 … 64 channels) run by the
 [Ward-Beck Audio Tap](https://github.com/WardBeckSystems/Ward-Beck-Audio-Tap). From the DSP Modules Audit of 2026-12-13
 (2026\|59), issue [XTM.WBSps.ca#124](https://github.com/WardBeckSystems/XTM.WBSps.ca/issues/124) (was FLT-1).
 
+## Front
+
+<!-- made:front -->
+<img src="docs/front.png" alt="The front of the M464V Variable Filter" height="560">
+<!-- /made:front -->
+
+## In its bucket
+
+<!-- made:bucket -->
+<img src="docs/bucket.png" alt="The whole bucket: FILTERS in the XTM" width="100%">
+<!-- /made:bucket -->
+
 ## How to use
+
+<!-- made:use -->
+Open the XTM at [#filters-4](https://xtm.wbsps.ca/#filters-4). The [Ward-Beck Audio Tap](https://github.com/WardBeckSystems/Ward-Beck-Audio-Tap) must run on the same computer.
+
+1. PUSH the bottom screw to open RECEIVER.
+2. PICK the source at RECEIVER.
+3. PUSH FLT until its lamp lights.
+4. SET TYPE to HP to cut the lows.
+5. TURN FREQ until the screen shows the corner.
+6. TURN dB/oct up for a steeper cut.
+7. LISTEN: the lows go.
+<!-- /made:use -->
 
 | Job | TYPE | ALIGN | dB/oct | FREQ |
 |---|---|---|---|---|
@@ -28,10 +58,195 @@ made continuous. Any corner, any slope, five responses, as an insert on any flow
 
 Out flow `<source>.Filtered`.
 
+## Ins and outs
+
+<!-- made:io -->
+| Module |  | Flow | Channels | Rate |
+|---|---|---|---|---|
+| M464V | in | any MXL flow (RECEIVER) | 1 … 64 | the rate of the flow |
+| M464V | out | `wbs-rack-m464v`, named `<source>.Filtered` | as the input | as the input |
+
+Control by a protocol: each line of [Parameters](#parameters) has the same path in NMOS IS-12, NMOS IS-07 (a tally), Ember+ and SMPTE ST 2138. By RPC, `racks/m464v/slope` is `GetRacksM464vSlope` and `SetRacksM464vSlope`.
+<!-- /made:io -->
+
+## API
+
+<!-- made:api -->
+The Tap answers on `http://localhost:8467`. A second copy has the id `M464V.2`, and so on.
+
+**`GET /api/racks`** gives each insert that runs: `{ "modules": […], "racks": { "<id>": { … } }, "max_channels": 64 }`. One entry of `racks`:
+
+```json
+{
+  "id": "M464V",
+  "module": "M464V",
+  "on": true,
+  "source": "wbs-flow-ref-tone",
+  "source_label": "Ward-Beck POD-33 Precision Tone Flow (Float32 5.1)",
+  "keyed": false,
+  "key": "",
+  "key_label": "",
+  "key_dbfs": [],
+  "key_db": 0,
+  "channels": 6,
+  "rate": 48000,
+  "settings": {
+    "insert": true,
+    "type": "hp",
+    "family": "bw",
+    "slope": 24,
+    "hz": 80,
+    "width": 1,
+    "pre_gain_db": 0,
+    "pre_drive": 0,
+    "…": "2 more keys"
+  },
+  "…": "7 more keys",
+  "in_dbfs": ["…"],
+  "out_dbfs": ["…"]
+}
+```
+
+**`POST /api/racks`** changes one module. The answer is its entry of `racks`.
+
+```sh
+curl -s localhost:8467/api/racks -d '{"id":"M464V","source":"wbs-flow-ref-tone"}'   # the source
+curl -s localhost:8467/api/racks -d '{"id":"M464V","settings":{"slope":24}}'
+curl -s localhost:8467/api/racks -d '{"id":"M464V","on":false}'   # out: straight through
+```
+<!-- /made:api -->
+
+## Parameters
+
+<!-- made:params -->
+| Path | Label | Kind | Range | Unit | Step |  |
+|---|---|---|---|---|---|---|
+| `racks/m464v/on` | M464V · IN | bool | true, false | – | – | get, set |
+| `racks/m464v/insert` | M464V · INSERT | bool | true, false | – | – | get, set |
+| `racks/m464v/slope` | M464V · SLOPE | number | 6 … 48 | – | – | get, set |
+| `racks/m464v/hz` | M464V · HZ | number | 10 … 22000 | – | – | get, set |
+| `racks/m464v/width` | M464V · WIDTH | number | 0.05 … 4 | – | – | get, set |
+| `racks/m464v/pre_gain_db` | M464V · PRE GAIN | number | −20 … 40 | dB | 0.5 | get, set |
+| `racks/m464v/pre_drive` | M464V · PRE DRIVE | number | 0 … 100 | % | 1 | get, set |
+| `racks/m464v/out_drive` | M464V · OUT DRIVE | number | 0 … 100 | % | 1 | get, set |
+| `racks/m464v/out_db` | M464V · OUT | number | −20 … 20 | dB | 0.5 | get, set |
+
+The same names, without `racks/<id>/`, are the keys of `settings` in `POST /api/racks` (`on` is beside them). A range that is not here is not stated by the registry; the DSP refuses a value that is out of its range and says why.
+
+All of them, with their values now: `GET /api/params`.
+<!-- /made:params -->
+
+## Hooks and handles
+
+<!-- made:hooks -->
+### DSP and engine
+
+Crate [`wbs-variable-filter`](https://github.com/WardBeckSystems/Variable-Filter.WBSps.ca/tree/main/rust/src). The code states no latency.
+
+| Public item | What it does |
+|---|---|
+| `enum Response` | The response of the filter. |
+| `fn word(self) -> &'static str` (`Response`) | The short name the API and the face use. |
+| `fn from_word(w: &str) -> Option<Response>` (`Response`) | Reads a short name. |
+| `struct Settings` | The controls of the filter. |
+| `const MAX_SECTIONS: usize = 8` | The most sections a design takes (a band pass at 48 dB/oct). |
+| `fn clamped(mut self) -> Settings` (`Settings`) | Gives the settings inside their ranges: slope a multiple of 6 in 6 … 48, corner 10 Hz … 22 kHz, width 0.05 … 4 oct. |
+| `fn design(&self, rate: f64) -> Vec<Coef>` (`Settings`) | Gives the digital sections at `rate`. |
+| `fn analogue_db(&self, hz: f64) -> f64` (`Settings`) | Gives the analogue prototype's magnitude at `hz`, dB (no warping). |
+| `struct VariableFilter` | The filter over planar audio. |
+| `fn new(settings: Settings) -> VariableFilter` (`VariableFilter`) | Makes a filter; it designs itself at the first block's rate. |
+| `fn settings(&self) -> Settings` (`VariableFilter`) | Gives the settings that run now. |
+| `fn set(&mut self, s: Settings)` (`VariableFilter`) | Takes new settings; the design follows at once if the rate is known. |
+| `fn process(&mut self, rate: u32, chans: &mut [&mut [f32]])` (`VariableFilter`) | Runs planar audio in place. |
+| `fn response_db(&self, hz: f64) -> f64` (`VariableFilter`) | Gives the magnitude of the running design at `hz`, dB (0 before the first block). |
+| `struct M464V` | The M464V insert. |
+| `fn new() -> M464V` (`M464V`) | Makes the insert IN, at its default (HP Butterworth 24 dB/oct, 80 Hz). |
+| `fn process(&mut self, sample_rate: u32, chans: &mut [&mut [f32]])` (`M464V`) | Runs planar audio in place (nothing while out). |
+| `fn settings(&self) -> Value` (`M464V`) | Gives the settings as JSON. |
+| `fn set(&mut self, c: &Map<String, Value>) -> Result<(), String>` (`M464V`) | Changes any controls; nothing changes when one is wrong. |
+| `fn meters(&self) -> Value` (`M464V`) | Gives the meters: `lamp` (IN lit), `order` (the poles running, 0 while out). |
+
+Insert id: `M464V`, in the list `MODULES` of [`wbs-inserts`](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/tree/main/inserts). Each one has the same hooks there (`Dsp`): `process`, `settings`, `set`, `meters`. Its meters: `lamp`, `order`.
+
+### Face
+
+| Export | File | What it is |
+|---|---|---|
+| `const hzText` | [web/M464V.ts](web/M464V.ts) | Gives a frequency as the screen shows it (80.0 Hz, 1.25 kHz, 22.0 kHz). |
+| `m464v(id)` | [web/M464V.ts](web/M464V.ts) | Makes an M464V face with id `id`. |
+
+The bucket shell of the XTM (`src/modules/insert-rack.ts`) draws the panel and puts `data-ir-mod="<id>"` and `data-ir-key="<setting>"` on each control. The settings on this face: `type`, `family`, `hz`, `slope`, `width`, `insert`.
+<!-- /made:hooks -->
+
+## Build with it
+
+<!-- made:build -->
+In `Cargo.toml`:
+
+```toml
+[dependencies]
+wbs-variable-filter = { git = "https://github.com/WardBeckSystems/Variable-Filter.WBSps.ca" }
+```
+
+The example [rust/examples/use_it.rs](rust/examples/use_it.rs):
+
+```rust
+//! Cuts the rumble below 80 Hz with the M464V Variable Filter.
+
+use serde_json::json;
+use wbs_variable_filter::M464V;
+
+fn main() {
+    let mut filter = M464V::new();
+    // type: "hp", "lp", "bp", "notch" or "ap"; family: "bw", "bes" or "lr"; slope in dB/oct
+    filter.set(json!({"type": "hp", "family": "bw", "slope": 24, "hz": 80.0}).as_object().unwrap()).unwrap();
+    let (mut left, mut right) = (vec![0.5_f32; 48_000], vec![0.5_f32; 48_000]);
+    filter.process(48_000, &mut [&mut left, &mut right]);
+    println!("at 80 Hz {:.2} dB, at 1 kHz {:.2} dB", filter.filter.response_db(80.0), filter.filter.response_db(1000.0));
+    assert!(left[47_999].abs() < 0.001, "the steady level is gone");
+}
+```
+
+Build and test:
+
+```sh
+cargo test --manifest-path rust/Cargo.toml
+cargo run --manifest-path rust/Cargo.toml --example use_it
+
+# the face, in the XTM
+git clone --recurse-submodules https://github.com/WardBeckSystems/XTM.WBSps.ca && cd XTM.WBSps.ca
+npm install && npx vite
+```
+<!-- /made:build -->
+
 ## Reuse it
+
+<!-- made:reuse -->
+- **As a crate**: `wbs-variable-filter` depends on no host. Add the Cargo line above to any Rust program.
+- **As an insert**: `M464V` is an id of [`wbs-inserts`](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/tree/main/inserts). The Audio Tap runs it on any flow (`/api/racks`), and the same DSP runs in a browser as WebAssembly ([`web-dsp`](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/tree/main/web-dsp)).
+- **As a plugin**: `M464V` is in the bundle `wbs-modules` (VST3, CLAP): `cargo xtask bundle wbs-modules --release` in [Ward-Beck-Plugin-Core](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core).
+- **As a face**: the XTM mounts this repo as `Variable-Filter.WBSps.ca/`. The face imports the parts that it shares (the module shell, the dot screens) from the `src/` of the XTM, so it runs inside the XTM or a page with that folder. The XTM uses it so (`src/views/filters-view.ts`):
+
+  ```ts
+  import { m464v } from '../../Variable-Filter.WBSps.ca/web';
+  ```
+- **Licence**: Apache 2.0 ([LICENSE](LICENSE), [NOTICE](NOTICE)). Keep the notices. Ward-Beck Systems is a trademark; the licence does not cover the name.
+<!-- /made:reuse -->
 
 - The crate adds no block latency. The module `M464V` takes JSON settings; `VariableFilter` takes the Rust `Settings`.
 - For a filter section of your own, use `wbs-filter-design`, not this crate.
+
+## Test
+
+<!-- made:test -->
+The tests and the procedure by hand: [TEST.md](TEST.md). From the XTM's folder:
+
+```sh
+node tools/module-test.mjs Variable-Filter.WBSps.ca
+```
+<!-- /made:test -->
+
+[TEST.md](TEST.md) holds the test procedure and the link check.
 
 ## DSP
 
@@ -48,10 +263,6 @@ plain bilinear sections (`proto::design`) stay for the crossover, where a low an
 
 [`web/M464V.ts`](web/M464V.ts): drawn and driven by the XTM's `src/modules/insert-rack.ts`; the FILTERS bucket
 (the XTM's `src/views/filters-view.ts`) puts four in bucket 4.
-
-## Test
-
-[TEST.md](TEST.md) holds the test procedure and the link check.
 
 ## Licence
 
