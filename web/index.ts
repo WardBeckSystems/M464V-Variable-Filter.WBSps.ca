@@ -3,7 +3,8 @@
  * The M464V Variable Filter's face (M464V.ts). It stands in the FILTERS rack (PROCESSING → FILTERS, rack 4), which
  * Filters.WBSps.ca assembles.
  *
- * Why its own repo: every module its own repo, face and DSP together (user, 2026-12-13: "each deserves its own repo").
+ * Why its own repository: every module its own repository, face and DSP (Digital Signal Processing) together (user,
+ * 2026-12-13: each deserves its own repository).
  */
 
-export { m464v, hzText } from './M464V';
+export { m464v, frequencyText } from './M464V';
