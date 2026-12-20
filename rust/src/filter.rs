@@ -116,8 +116,8 @@ impl Settings {
         let normalised_frequency = frequency_hertz / settings.frequency_hertz;
         let quality = rbj::q_of_width(settings.width_octaves);
         match settings.response {
-            Response::LowPass => proto::lowpass_db(settings.family, order, normalised_frequency),
-            Response::HighPass => proto::lowpass_db(settings.family, order, 1.0 / normalised_frequency),
+            Response::LowPass => proto::lowpass_decibels(settings.family, order, normalised_frequency),
+            Response::HighPass => proto::lowpass_decibels(settings.family, order, 1.0 / normalised_frequency),
             Response::AllPass => 0.0,
             Response::BandPass => settings.stacks() as f64 * rbj::analogue_db(Shape::BandPass, normalised_frequency, quality, 0.0),
             Response::Notch => settings.stacks() as f64 * rbj::analogue_db(Shape::Notch, normalised_frequency, quality, 0.0),
