@@ -28,3 +28,5 @@ Profile `7D 00 00 13 01`. Resources: ResourceList, DeviceInfo, State.
 | `racks/m464v/pre_gain_db` | number |
 | `racks/m464v/slope` | number |
 | `racks/m464v/width` | number |
+
+A further copy of a rack module is `racks/<module>-<number>/...`, with the same parameters.
