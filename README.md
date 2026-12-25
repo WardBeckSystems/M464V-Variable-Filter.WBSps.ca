@@ -154,24 +154,24 @@ Crate [`wbs-variable-filter`](https://github.com/WardBeckSystems/M464V-Variable-
 | Public item | What it does |
 |---|---|
 | `enum Response` | The response of the filter. |
-| `fn word(self) -> &'static str` (`Response`) | The short name the API and the face use. |
-| `fn from_word(w: &str) -> Option<Response>` (`Response`) | Reads a short name. |
+| `fn word(self) -> &'static str` (`Response`) | The short name the API (Application Programming Interface) and the face use. |
+| `fn from_word(word: &str) -> Option<Response>` (`Response`) | Reads a short name. |
 | `struct Settings` | The controls of the filter. |
-| `const MAX_SECTIONS: usize = 8` | The most sections a design takes (a band pass at 48 dB/oct). |
-| `fn clamped(mut self) -> Settings` (`Settings`) | Gives the settings inside their ranges: slope a multiple of 6 in 6 … 48, corner 10 Hz … 22 kHz, width 0.05 … 4 oct. |
+| `const MOST_SECTIONS: usize = 8` | The most sections a design takes (a band pass at 48 decibels an octave). |
+| `fn clamped(mut self) -> Settings` (`Settings`) | Gives the settings inside their ranges: slope a multiple of 6 in 6 … 48, corner 10 hertz … 22 kilohertz, width 0.05 … 4 octaves. |
 | `fn design(&self, rate: f64) -> Vec<Coef>` (`Settings`) | Gives the digital sections at `rate`. |
-| `fn analogue_db(&self, hz: f64) -> f64` (`Settings`) | Gives the analogue prototype's magnitude at `hz`, dB (no warping). |
+| `fn analogue_decibels(&self, frequency_hertz: f64) -> f64` (`Settings`) | Gives the analogue prototype's magnitude at `frequency_hertz`, in decibels (no warping). |
 | `struct VariableFilter` | The filter over planar audio. |
 | `fn new(settings: Settings) -> VariableFilter` (`VariableFilter`) | Makes a filter; it designs itself at the first block's rate. |
 | `fn settings(&self) -> Settings` (`VariableFilter`) | Gives the settings that run now. |
-| `fn set(&mut self, s: Settings)` (`VariableFilter`) | Takes new settings; the design follows at once if the rate is known. |
-| `fn process(&mut self, rate: u32, chans: &mut [&mut [f32]])` (`VariableFilter`) | Runs planar audio in place. |
-| `fn response_db(&self, hz: f64) -> f64` (`VariableFilter`) | Gives the magnitude of the running design at `hz`, dB (0 before the first block). |
+| `fn set(&mut self, settings: Settings)` (`VariableFilter`) | Takes new settings; the design follows at once if the rate is known. |
+| `fn process(&mut self, rate: u32, channels: &mut [&mut [f32]])` (`VariableFilter`) | Runs planar audio in place. |
+| `fn response_decibels(&self, frequency_hertz: f64) -> f64` (`VariableFilter`) | Gives the magnitude of the running design at `frequency_hertz`, in decibels (0 before the first block). |
 | `struct M464V` | The M464V insert. |
-| `fn new() -> M464V` (`M464V`) | Makes the insert IN, at its default (HP Butterworth 24 dB/oct, 80 Hz). |
-| `fn process(&mut self, sample_rate: u32, chans: &mut [&mut [f32]])` (`M464V`) | Runs planar audio in place (nothing while out). |
+| `fn new() -> M464V` (`M464V`) | Makes the insert IN, at its default (HP Butterworth 24 decibels an octave, 80 hertz). |
+| `fn process(&mut self, sample_rate: u32, channels: &mut [&mut [f32]])` (`M464V`) | Runs planar audio in place (nothing while out). |
 | `fn settings(&self) -> Value` (`M464V`) | Gives the settings as JSON. |
-| `fn set(&mut self, c: &Map<String, Value>) -> Result<(), String>` (`M464V`) | Changes any controls; nothing changes when one is wrong. |
+| `fn set(&mut self, controls: &Map<String, Value>) -> Result<(), String>` (`M464V`) | Changes any controls; nothing changes when one is wrong. |
 | `fn meters(&self) -> Value` (`M464V`) | Gives the meters: `lamp` (IN lit), `order` (the poles running, 0 while out). |
 
 Insert id: `M464V`, in the list `MODULES` of [`wbs-inserts`](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/tree/main/inserts). Each one has the same hooks there (`Dsp`): `process`, `settings`, `set`, `meters`. Its meters: `lamp`, `order`.
@@ -180,7 +180,7 @@ Insert id: `M464V`, in the list `MODULES` of [`wbs-inserts`](https://github.com/
 
 | Export | File | What it is |
 |---|---|---|
-| `const hzText` | [web/M464V.ts](web/M464V.ts) | Gives a frequency as the screen shows it (80.0 Hz, 1.25 kHz, 22.0 kHz). |
+| `const frequencyText` | [web/M464V.ts](web/M464V.ts) | Gives a frequency as the screen shows it: three figures and the unit, hertz or kilohertz. |
 | `m464v(id)` | [web/M464V.ts](web/M464V.ts) | Makes an M464V face with id `id`. |
 
 The bucket shell of the XTM (`src/modules/insert-rack.ts`) draws the panel and puts `data-ir-mod="<id>"` and `data-ir-key="<setting>"` on each control. The settings on this face: `type`, `family`, `hz`, `slope`, `width`, `insert`.
@@ -199,18 +199,18 @@ wbs-variable-filter = { git = "https://github.com/WardBeckSystems/M464V-Variable
 The example [rust/examples/use_it.rs](rust/examples/use_it.rs):
 
 ```rust
-//! Cuts the rumble below 80 Hz with the M464V Variable Filter.
+//! Cuts the rumble below 80 hertz with the M464V Variable Filter.
 
 use serde_json::json;
 use wbs_variable_filter::M464V;
 
 fn main() {
     let mut filter = M464V::new();
-    // type: "hp", "lp", "bp", "notch" or "ap"; family: "bw", "bes" or "lr"; slope in dB/oct
+    // type: "hp", "lp", "bp", "notch" or "ap"; family: "bw", "bes" or "lr"; slope in decibels an octave
     filter.set(json!({"type": "hp", "family": "bw", "slope": 24, "hz": 80.0}).as_object().unwrap()).unwrap();
     let (mut left, mut right) = (vec![0.5_f32; 48_000], vec![0.5_f32; 48_000]);
     filter.process(48_000, &mut [&mut left, &mut right]);
-    println!("at 80 Hz {:.2} dB, at 1 kHz {:.2} dB", filter.filter.response_db(80.0), filter.filter.response_db(1000.0));
+    println!("at 80 Hz {:.2} dB, at 1 kHz {:.2} dB", filter.filter.response_decibels(80.0), filter.filter.response_decibels(1000.0));
     assert!(left[47_999].abs() < 0.001, "the steady level is gone");
 }
 ```
@@ -271,6 +271,37 @@ plain bilinear sections (`proto::design`) stay for the crossover, where a low an
 
 [`web/M464V.ts`](web/M464V.ts): drawn and driven by the XTM's `src/modules/insert-rack.ts`; the FILTERS bucket
 (the XTM's `src/views/filters-view.ts`) puts four in bucket 4.
+
+## MIDI 2.0
+
+The files [midi/README.md](midi/README.md) and [midi/profile.json](midi/profile.json) give the MIDI (Musical Instrument Digital Interface) 2.0 profile. The status is draft. The manufacturer identifier 7D is for development only. A tool writes these files. Do not edit them.
+
+The Audio Tap makes no MIDI 2.0 device for an insert, and the M464V is an insert. The profile files list the parameters of
+all inserts, not only of the M464V. To control the M464V, use `POST /api/racks`.
+
+## Install and deploy
+
+The face is part of the XTM. The DSP (Digital Signal Processing) crate `wbs-variable-filter` is part of the Audio Tap.
+
+1. [Install the Ward-Beck Audio Tap](https://github.com/WardBeckSystems/Ward-Beck-Audio-Tap#-quick-start). The release contains the insert.
+2. Open the XTM.
+
+To use a change of the source, do these steps:
+
+1. The Audio Tap gets `wbs-variable-filter` through `wbs-inserts` of Ward-Beck-Plugin-Core. In a WBSps.ca checkout,
+   `.cargo/config.toml` makes Cargo use the local clone. In other places, run `cargo update -p wbs-variable-filter` in the
+   Audio Tap.
+2. In the Audio Tap, run `linux/run.sh` to build and start it. Run `linux/install.sh` to install it as a service.
+3. Put the commit of this repository in the `Variable-Filter.WBSps.ca` submodule of the XTM. Then build the XTM:
+
+```sh
+git clone --recurse-submodules https://github.com/WardBeckSystems/XTM.WBSps.ca && cd XTM.WBSps.ca
+npm ci
+npm run dev      # a development page on this computer
+npm run build    # the site, in dist/
+```
+
+To publish the site, the maintainer runs `./deploy.sh` in the XTM. It needs the server credentials.
 
 ## Licence
 
