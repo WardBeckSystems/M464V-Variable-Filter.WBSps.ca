@@ -2,6 +2,7 @@
   "views": [
     {"view": "filters", "tab": 4, "minModules": 7, "models": ["M464V"]}
   ],
+  "rust": {"crates": ["wbs-variable-filter"]},
   "api": [
     {"path": "/api/racks", "keys": ["modules", "racks"]}
   ]
