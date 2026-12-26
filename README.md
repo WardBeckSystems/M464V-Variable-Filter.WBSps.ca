@@ -6,7 +6,7 @@
 | **M464V Variable Filter** | ANY CORNER, ANY SLOPE, FIVE FILTER TYPES | [#filters-4](https://xtm.wbsps.ca/#filters-4) | new; from [M464](https://github.com/WardBeckSystems/MODULES.FILTERS.M464-High-Pass-Low-Pass-Filter) | [wbs-variable-filter](https://github.com/WardBeckSystems/M464V-Variable-Filter.WBSps.ca/tree/main/rust/src) |
 <!-- /made:top -->
 
-The **M464V Variable Filter** of the Ward-Beck XTM (PROCESSING → FILTERS, bucket 4): the M464 High Pass Low Pass Filter
+The **M464V Variable Filter** of the Ward-Beck XTM (FILTERS → FILTERS, bucket 4): the M464 High Pass Low Pass Filter
 made continuous. Any corner, any slope, five responses, as an insert on any flow (1 … 64 channels) run by the
 [Ward-Beck Audio Tap](https://github.com/WardBeckSystems/Ward-Beck-Audio-Tap). From the DSP Modules Audit of 2026-12-13
 (2026\|59), issue [XTM.WBSps.ca#124](https://github.com/WardBeckSystems/XTM.WBSps.ca/issues/124) (was FLT-1).

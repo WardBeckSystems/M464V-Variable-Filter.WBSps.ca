@@ -33,12 +33,12 @@ Face, from the XTM ([XTM.WBSps.ca](https://github.com/WardBeckSystems/XTM.WBSps.
 node tools/module-test.mjs Variable-Filter.WBSps.ca
 ```
 
-It runs what [test/module-test.json](test/module-test.json) lists: links, the XTM opened headless on PROCESSING → FILTERS
+It runs what [test/module-test.json](test/module-test.json) lists: links, the XTM opened headless on FILTERS → FILTERS
 (M464V shown), and `/api/racks` when the Tap answers.
 
 ## By hand
 
-Start the Audio Tap (`http://localhost:8467`) and open the XTM, PROCESSING → FILTERS, bucket 4.
+Start the Audio Tap (`http://localhost:8467`) and open the XTM, FILTERS → FILTERS, bucket 4.
 
 1. On an M464V pick a flow on the RECEIVER (the screw below the module); its output `<source>.Filtered` appears.
 2. HP, BW, 24 dB/oct, 80 Hz: rumble on a field mic goes, the voice stays.
