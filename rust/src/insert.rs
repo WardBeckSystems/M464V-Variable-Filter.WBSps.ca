@@ -88,6 +88,21 @@ impl M464V {
         Ok(())
     }
 
+    /// Gives each meter of `meters` by name, as a number (a flag 0 or 1; no reading: NaN, not a number), without
+    /// building JSON (JavaScript Object Notation).
+    ///
+    /// Why: a plugin reads the meters on its audio thread, which must not allocate (WBSps.ca-Site-building-tools#43).
+    pub fn read_meters(&self, visit: &mut dyn FnMut(&'static str, f32)) {
+        let settings = self.filter.settings();
+        let order = match settings.response {
+            Response::BandPass => settings.slope_decibels / 6 * 2,
+            Response::Notch => settings.slope_decibels.div_ceil(12) * 2,
+            _ => settings.family.order(settings.slope_decibels) as u32,
+        };
+        visit("lamp", f32::from(u8::from(self.on)));
+        visit("order", if self.on { order as f32 } else { 0.0 });
+    }
+
     /// Gives the meters: `lamp` (IN lit), `order` (the poles running, 0 while out). Why: the face's IN lamp; the
     /// order says what a slope became (a Linkwitz-Riley 18 runs 4).
     pub fn meters(&self) -> Value {
@@ -124,5 +139,32 @@ mod tests {
         let mut audio = vec![0.25f32; 256];
         insert.process(48000, &mut [&mut audio]);
         assert!(audio.iter().all(|sample| *sample == 0.25));
+    }
+
+    /// `read_meters` gives the same names and values as `meters`, before any audio and after a second of it.
+    #[test]
+    fn read_meters_gives_what_meters_gives() {
+        let mut module = M464V::new();
+        for round in 0..2 {
+            if round == 1 {
+                let mut left: Vec<f32> = (0..48_000).map(|sample_index| (sample_index as f32 * 0.13).sin() * 0.5).collect();
+                let mut right = left.clone();
+                for (left_block, right_block) in left.chunks_mut(256).zip(right.chunks_mut(256)) {
+                    module.process(48_000, &mut [left_block, right_block]);
+                }
+            }
+            let expected = module.meters();
+            let mut count = 0;
+            module.read_meters(&mut |name, value| {
+                count += 1;
+                let wanted = match &expected[name] {
+                    serde_json::Value::Bool(flag) => f32::from(u8::from(*flag)),
+                    serde_json::Value::Null => f32::NAN,
+                    number => number.as_f64().expect("a meter is a number or a flag") as f32,
+                };
+                assert!(value == wanted || (value.is_nan() && wanted.is_nan()), "{name}: {value} is not {wanted}");
+            });
+            assert_eq!(Some(count), expected.as_object().map(|meters| meters.len()));
+        }
     }
 }
