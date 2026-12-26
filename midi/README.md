@@ -19,6 +19,7 @@ Profile `7D 00 00 13 01`. Resources: ResourceList, DeviceInfo, State.
 
 | Parameter | Kind |
 |---|---|
+| `racks/m464v/family` | enum |
 | `racks/m464v/hz` | number |
 | `racks/m464v/insert` | bool |
 | `racks/m464v/on` | bool |
@@ -27,6 +28,7 @@ Profile `7D 00 00 13 01`. Resources: ResourceList, DeviceInfo, State.
 | `racks/m464v/pre_drive` | number |
 | `racks/m464v/pre_gain_db` | number |
 | `racks/m464v/slope` | number |
+| `racks/m464v/type` | enum |
 | `racks/m464v/width` | number |
 
 A further copy of a rack module is `racks/<module>-<number>/...`, with the same parameters.

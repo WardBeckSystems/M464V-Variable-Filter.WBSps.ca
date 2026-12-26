@@ -34,10 +34,21 @@
       ],
       "parameters": [
         {
+          "path": "racks/m464v/family",
+          "kind": "enum",
+          "options": [
+            "bw",
+            "bes",
+            "lr"
+          ]
+        },
+        {
           "path": "racks/m464v/hz",
           "kind": "number",
-          "step": 0.0,
-          "unit": ""
+          "min": 10.0,
+          "max": 22000.0,
+          "step": 1.0,
+          "unit": "Hz"
         },
         {
           "path": "racks/m464v/insert",
@@ -82,14 +93,29 @@
         {
           "path": "racks/m464v/slope",
           "kind": "number",
-          "step": 0.0,
-          "unit": ""
+          "min": 6.0,
+          "max": 48.0,
+          "step": 6.0,
+          "unit": "dB/oct"
+        },
+        {
+          "path": "racks/m464v/type",
+          "kind": "enum",
+          "options": [
+            "hp",
+            "lp",
+            "bp",
+            "notch",
+            "ap"
+          ]
         },
         {
           "path": "racks/m464v/width",
           "kind": "number",
-          "step": 0.0,
-          "unit": ""
+          "min": 0.05,
+          "max": 4.0,
+          "step": 0.05,
+          "unit": "oct"
         }
       ]
     }
