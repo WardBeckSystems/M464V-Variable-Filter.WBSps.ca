@@ -30,7 +30,8 @@
       "resources": [
         "ResourceList",
         "DeviceInfo",
-        "State"
+        "State",
+        "X-Blocks"
       ],
       "parameters": [
         {
@@ -116,6 +117,117 @@
           "max": 4.0,
           "step": 0.05,
           "unit": "oct"
+        }
+      ],
+      "blocks": [
+        {
+          "name": "M464V/input",
+          "label": "RECEIVER",
+          "role": "input",
+          "parameters": []
+        },
+        {
+          "name": "M464V/rack",
+          "label": "RACK ON",
+          "role": "switch",
+          "parameters": [
+            "racks/m464v/on"
+          ]
+        },
+        {
+          "name": "M464V/pre",
+          "label": "PRE GAIN AND DRIVE",
+          "role": "gain",
+          "parameters": [
+            "racks/m464v/pre_gain_db",
+            "racks/m464v/pre_drive"
+          ]
+        },
+        {
+          "name": "M464V/design",
+          "label": "SECTION DESIGN",
+          "role": "control",
+          "parameters": [
+            "racks/m464v/hz",
+            "racks/m464v/slope",
+            "racks/m464v/width"
+          ]
+        },
+        {
+          "name": "M464V/in",
+          "label": "IN",
+          "role": "switch",
+          "parameters": [
+            "racks/m464v/insert"
+          ]
+        },
+        {
+          "name": "M464V/sections",
+          "label": "FILTER CASCADE",
+          "role": "filter",
+          "parameters": []
+        },
+        {
+          "name": "M464V/post",
+          "label": "DRIVE OUT AND TRIM",
+          "role": "gain",
+          "parameters": [
+            "racks/m464v/out_drive",
+            "racks/m464v/out_db"
+          ]
+        },
+        {
+          "name": "M464V/output",
+          "label": "FILTERED FLOW",
+          "role": "output",
+          "parameters": []
+        }
+      ],
+      "connections": [
+        {
+          "source": "M464V/input",
+          "destination": "M464V/rack",
+          "control": false
+        },
+        {
+          "source": "M464V/rack",
+          "destination": "M464V/pre",
+          "control": false
+        },
+        {
+          "source": "M464V/pre",
+          "destination": "M464V/in",
+          "control": false
+        },
+        {
+          "source": "M464V/in",
+          "destination": "M464V/sections",
+          "control": false
+        },
+        {
+          "source": "M464V/sections",
+          "destination": "M464V/post",
+          "control": false
+        },
+        {
+          "source": "M464V/post",
+          "destination": "M464V/output",
+          "control": false
+        },
+        {
+          "source": "M464V/rack",
+          "destination": "M464V/output",
+          "control": false
+        },
+        {
+          "source": "M464V/in",
+          "destination": "M464V/post",
+          "control": false
+        },
+        {
+          "source": "M464V/design",
+          "destination": "M464V/sections",
+          "control": true
         }
       ]
     }

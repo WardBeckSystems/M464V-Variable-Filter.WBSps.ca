@@ -1,0 +1,122 @@
+{
+ "format": 1,
+ "devices": [
+  {
+   "device": "M464V",
+   "title": "Variable Filter",
+   "plugin": "racks",
+   "source": [
+    "rust/src/filter.rs",
+    "rust/src/insert.rs"
+   ],
+   "blocks": [
+    {
+     "id": "input",
+     "label": "RECEIVER",
+     "role": "input",
+     "does": "The source flow, 1 to 64 channels, read by the Tap racks worker (apps/racks)"
+    },
+    {
+     "id": "rack",
+     "label": "RACK ON",
+     "role": "switch",
+     "does": "Audio pass-through (host: Audio Tap racks)",
+     "parameters": [
+      "racks/m464v/on"
+     ]
+    },
+    {
+     "id": "pre",
+     "label": "PRE GAIN AND DRIVE",
+     "role": "gain",
+     "does": "Host preamp: gain -20 to +40 dB, then soft clip tanh(k x)/tanh(k), k = drive/10 (Plugin-Core inserts/src/lib.rs)",
+     "parameters": [
+      "racks/m464v/pre_gain_db",
+      "racks/m464v/pre_drive"
+     ]
+    },
+    {
+     "id": "design",
+     "label": "SECTION DESIGN",
+     "role": "control",
+     "does": "HP, LP, all-pass (Butterworth, Bessel, Linkwitz-Riley) or band pass / notch; 10 Hz to 22 kHz, 6 to 48 dB/octave, width 0.05 to 4 octaves",
+     "parameters": [
+      "racks/m464v/hz",
+      "racks/m464v/slope",
+      "racks/m464v/width"
+     ]
+    },
+    {
+     "id": "in",
+     "label": "IN",
+     "role": "switch",
+     "does": "IN out: straight through",
+     "parameters": [
+      "racks/m464v/insert"
+     ]
+    },
+    {
+     "id": "sections",
+     "label": "FILTER CASCADE",
+     "role": "filter",
+     "does": "Up to 8 sections; band pass stacks slope/6, notch slope/12; state reset when type, family or slope changes"
+    },
+    {
+     "id": "post",
+     "label": "DRIVE OUT AND TRIM",
+     "role": "gain",
+     "does": "Host output stage: soft clip (drive 0 to 100 percent), then -20 to +20 dB (Plugin-Core inserts/src/lib.rs)",
+     "parameters": [
+      "racks/m464v/out_drive",
+      "racks/m464v/out_db"
+     ]
+    },
+    {
+     "id": "output",
+     "label": "FILTERED FLOW",
+     "role": "output",
+     "does": "The output flow of the module"
+    }
+   ],
+   "connections": [
+    [
+     "input",
+     "rack"
+    ],
+    [
+     "rack",
+     "pre"
+    ],
+    [
+     "pre",
+     "in"
+    ],
+    [
+     "in",
+     "sections"
+    ],
+    [
+     "sections",
+     "post"
+    ],
+    [
+     "post",
+     "output"
+    ],
+    [
+     "rack",
+     "output"
+    ],
+    [
+     "in",
+     "post"
+    ],
+    [
+     "design",
+     "sections",
+     "control"
+    ]
+   ]
+  }
+ ]
+}

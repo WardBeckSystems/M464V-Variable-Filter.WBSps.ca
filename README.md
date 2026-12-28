@@ -1,5 +1,35 @@
 # M464V-Variable-Filter.WBSps.ca
 
+<!-- made:blocks -->
+## Block diagrams
+
+Solid lines: audio or data. Dotted lines: side chain or control. What each block does: [BLOCKS.md](BLOCKS.md).
+
+### M464V Variable Filter
+
+```mermaid
+flowchart LR
+    M464V__input(["RECEIVER"])
+    M464V__rack{{"RACK ON"}}
+    M464V__pre[/"PRE GAIN AND DRIVE"\]
+    M464V__design[["SECTION DESIGN"]]
+    M464V__in{{"IN"}}
+    M464V__sections["FILTER CASCADE"]
+    M464V__post[/"DRIVE OUT AND TRIM"\]
+    M464V__output(["FILTERED FLOW"])
+    M464V__input --> M464V__rack
+    M464V__rack --> M464V__pre
+    M464V__pre --> M464V__in
+    M464V__in --> M464V__sections
+    M464V__sections --> M464V__post
+    M464V__post --> M464V__output
+    M464V__rack --> M464V__output
+    M464V__in --> M464V__post
+    M464V__design -.-> M464V__sections
+```
+
+<!-- /made:blocks -->
+
 <!-- made:top -->
 | Module | What it does | Live module | Archive document | Core code |
 |---|---|---|---|---|
