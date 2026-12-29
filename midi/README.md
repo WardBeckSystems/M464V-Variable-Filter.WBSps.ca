@@ -32,3 +32,5 @@ Blocks and connections: [BLOCKS.md](../BLOCKS.md).
 | `racks/m464v/slope` | number |
 | `racks/m464v/type` | enum |
 | `racks/m464v/width` | number |
+
+A further copy of a rack module is `racks/<module>-<number>/...`, with the same parameters.
