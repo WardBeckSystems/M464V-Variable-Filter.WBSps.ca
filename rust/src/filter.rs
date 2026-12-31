@@ -10,8 +10,8 @@
 //! Why: the M464 has eleven fixed corners at one slope; a field microphone's rumble, a sub zone, a whine and a speaker's
 //! phase need any corner, any slope (DSP (Digital Signal Processing) audit 2026-12-13, issue #124).
 
-use crate::biquad::{self, Cascade, Coef};
-use crate::proto::{self, Family, Kind};
+use crate::biquad::{self, Cascade, Coefficients};
+use crate::prototype::{self, Family, Kind};
 use crate::rbj::{self, Shape};
 
 /// The response of the filter.
@@ -94,16 +94,16 @@ impl Settings {
     }
 
     /// Gives the digital sections at `rate`. Why: the filter and the face's curve run the same design.
-    pub fn design(&self, rate: f64) -> Vec<Coef> {
+    pub fn design(&self, rate: f64) -> Vec<Coefficients> {
         let settings = self.clamped();
         let order = settings.family.order(settings.slope_decibels);
         match settings.response {
-            Response::HighPass => proto::design_matched(settings.family, order, Kind::HighPass, settings.frequency_hertz, rate),
-            Response::LowPass => proto::design_matched(settings.family, order, Kind::LowPass, settings.frequency_hertz, rate),
-            Response::AllPass => proto::design(settings.family, order, Kind::AllPass, settings.frequency_hertz, rate),
+            Response::HighPass => prototype::design_matched(settings.family, order, Kind::HighPass, settings.frequency_hertz, rate),
+            Response::LowPass => prototype::design_matched(settings.family, order, Kind::LowPass, settings.frequency_hertz, rate),
+            Response::AllPass => prototype::design(settings.family, order, Kind::AllPass, settings.frequency_hertz, rate),
             Response::BandPass | Response::Notch => {
                 let shape = if settings.response == Response::Notch { Shape::Notch } else { Shape::BandPass };
-                vec![rbj::section_matched(shape, settings.frequency_hertz, rbj::q_of_width(settings.width_octaves), 0.0, rate); settings.stacks()]
+                vec![rbj::section_matched(shape, settings.frequency_hertz, rbj::quality_of_width(settings.width_octaves), 0.0, rate); settings.stacks()]
             }
         }
     }
@@ -114,13 +114,13 @@ impl Settings {
         let settings = self.clamped();
         let order = settings.family.order(settings.slope_decibels);
         let normalised_frequency = frequency_hertz / settings.frequency_hertz;
-        let quality = rbj::q_of_width(settings.width_octaves);
+        let quality = rbj::quality_of_width(settings.width_octaves);
         match settings.response {
-            Response::LowPass => proto::lowpass_decibels(settings.family, order, normalised_frequency),
-            Response::HighPass => proto::lowpass_decibels(settings.family, order, 1.0 / normalised_frequency),
+            Response::LowPass => prototype::lowpass_decibels(settings.family, order, normalised_frequency),
+            Response::HighPass => prototype::lowpass_decibels(settings.family, order, 1.0 / normalised_frequency),
             Response::AllPass => 0.0,
-            Response::BandPass => settings.stacks() as f64 * rbj::analogue_db(Shape::BandPass, normalised_frequency, quality, 0.0),
-            Response::Notch => settings.stacks() as f64 * rbj::analogue_db(Shape::Notch, normalised_frequency, quality, 0.0),
+            Response::BandPass => settings.stacks() as f64 * rbj::analogue_decibels(Shape::BandPass, normalised_frequency, quality, 0.0),
+            Response::Notch => settings.stacks() as f64 * rbj::analogue_decibels(Shape::Notch, normalised_frequency, quality, 0.0),
         }
     }
 }
@@ -184,7 +184,7 @@ impl VariableFilter {
         if self.rate == 0 {
             return 0.0;
         }
-        biquad::db(self.cascade.coefs(), frequency_hertz, self.rate as f64)
+        biquad::decibels(self.cascade.sections(), frequency_hertz, self.rate as f64)
     }
 }
 
@@ -193,7 +193,7 @@ impl VariableFilter {
 mod tests {
     use super::*;
     use crate::THIRD_OCTAVES;
-    use crate::proto::warped;
+    use crate::prototype::warped;
     use crate::rbj::Shape;
 
     const FAMILIES: [Family; 3] = [Family::Butterworth, Family::Bessel, Family::LinkwitzRiley];
@@ -214,12 +214,12 @@ mod tests {
     }
 
     /// The bilinear design of `settings` (the prototype's sections as the crossover runs them). Why: the exact test.
-    fn bilinear(settings: &Settings, rate: f64) -> Vec<Coef> {
+    fn bilinear(settings: &Settings, rate: f64) -> Vec<Coefficients> {
         let order = settings.family.order(settings.slope_decibels);
-        let quality = rbj::q_of_width(settings.width_octaves);
+        let quality = rbj::quality_of_width(settings.width_octaves);
         match settings.response {
-            Response::HighPass => proto::design(settings.family, order, Kind::HighPass, settings.frequency_hertz, rate),
-            Response::LowPass => proto::design(settings.family, order, Kind::LowPass, settings.frequency_hertz, rate),
+            Response::HighPass => prototype::design(settings.family, order, Kind::HighPass, settings.frequency_hertz, rate),
+            Response::LowPass => prototype::design(settings.family, order, Kind::LowPass, settings.frequency_hertz, rate),
             Response::Notch => vec![rbj::section(Shape::Notch, settings.frequency_hertz, quality, 0.0, rate); settings.stacks()],
             _ => vec![rbj::section(Shape::BandPass, settings.frequency_hertz, quality, 0.0, rate); settings.stacks()],
         }
@@ -237,7 +237,7 @@ mod tests {
                     if want < -120.0 {
                         continue;
                     }
-                    let got = biquad::db(&sections, point_hertz, rate);
+                    let got = biquad::decibels(&sections, point_hertz, rate);
                     assert!((got - want).abs() < 1e-3, "{settings:?} @ {rate}: {point_hertz} Hz {got:.4} vs {want:.4}");
                 }
             }
@@ -268,7 +268,7 @@ mod tests {
                             if want < floor {
                                 continue;
                             }
-                            let got = biquad::db(&sections, point_hertz, rate);
+                            let got = biquad::decibels(&sections, point_hertz, rate);
                             assert!((got - want).abs() < 0.5, "{settings:?}: {point_hertz} Hz {got:.3} vs {want:.3}");
                             checked += 1;
                         }
@@ -287,7 +287,7 @@ mod tests {
                     let settings = Settings { response: Response::AllPass, family, slope_decibels, frequency_hertz: 1000.0, width_octaves: 1.0 };
                     let sections = settings.design(rate);
                     for point_hertz in THIRD_OCTAVES {
-                        assert!(biquad::db(&sections, point_hertz, rate).abs() < 0.01, "{settings:?} at {point_hertz}");
+                        assert!(biquad::decibels(&sections, point_hertz, rate).abs() < 0.01, "{settings:?} at {point_hertz}");
                     }
                     // a number of poles: that many times 90° at the corner for a Butterworth
                     if family == Family::Butterworth {

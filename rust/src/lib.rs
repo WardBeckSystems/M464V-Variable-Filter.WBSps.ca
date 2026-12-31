@@ -1,5 +1,5 @@
 // Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca).
-//! The M464V Variable Filter's DSP (Digital Signal Processing). Its sections (`biquad`, `proto` the prototypes,
+//! The M464V Variable Filter's DSP (Digital Signal Processing). Its sections (`biquad`, `prototype` the prototypes,
 //! `matched`, `rbj`) are Ward-Beck-Plugin-Core's `wbs-filter-design` (moved there 2026-12-13: no module repository
 //! imports another), exported again here.
 //!
@@ -10,8 +10,8 @@
 
 mod filter;
 mod insert;
-pub use wbs_filter_design::{biquad, matched, proto, rbj, THIRD_OCTAVES};
+pub use wbs_filter_design::{biquad, matched, prototype, rbj, THIRD_OCTAVES};
 
 pub use insert::M464V;
 pub use filter::{Response, Settings, VariableFilter, MOST_SECTIONS};
-pub use proto::Family;
+pub use prototype::Family;

@@ -12,7 +12,7 @@
 //! ```
 //! Meters: `lamp` (IN), `order` (the poles running, 0 while out).
 
-use crate::proto::Family;
+use crate::prototype::Family;
 use crate::{Response, VariableFilter};
 use serde_json::{json, Map, Value};
 
