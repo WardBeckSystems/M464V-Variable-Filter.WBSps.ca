@@ -41,6 +41,65 @@ made continuous. Any corner, any slope, five responses, as an insert on any flow
 [Ward-Beck Audio Tap](https://github.com/WardBeckSystems/Ward-Beck-Audio-Tap). From the DSP Modules Audit of 2026-12-13
 (2026\|59), issue [XTM.WBSps.ca#124](https://github.com/WardBeckSystems/XTM.WBSps.ca/issues/124) (was FLT-1).
 
+## Manual
+
+<!-- made:manual -->
+The same manual is in the console: put the pointer on the module and press **?**.
+
+### M464V Variable Filter
+
+#### What it is for
+
+The M464V is one filter with a free frequency, a free slope and five types. Use it when the fixed steps of an M464 do not fit, or when you need a band pass, a notch or an all pass.
+
+#### How it works
+
+The Audio Tap runs the M464V as an insert on one flow of 1 to 64 channels. The result goes into a new flow, named after the source with .Filtered at the end; the source flow does not change. TYPE selects what the filter does at FREQ. ALIGN selects the shape of its edge, and dB/oct how steep it is.
+
+#### On the face
+
+| No. | Control | What it does |
+|---|---|---|
+| 1 | **RECEIVER** | In the drawer under the bottom screw. Selects the flow that the module takes. The drawer also shows the name of the output flow, which ends in .Filtered, and the level bars. The IN bars are above and the OUT bars are below, one bar for each channel. |
+| 2 | **Frequency screen** | Shows the frequency of the filter. |
+| 3 | **TYPE** | Selects the filter: HP cuts the lows, LP cuts the highs, BP keeps a band, N removes a band, AP turns only the phase. It starts at HP. |
+| 4 | **ALIGN** | Selects the shape of the edge: BW (Butterworth), BES (Bessel) or LR (Linkwitz-Riley). It starts at BW. |
+| 5 | **FREQ** | Sets the frequency, from 10 Hz to 22 kHz. It starts at 80 Hz. |
+| 6 | **dB/oct** | Sets how steep the edge is, from 6 to 48 dB for each octave in steps of 6. It starts at 24. LR uses the next step that it has, so 18 becomes 24. |
+| 7 | **WIDTH oct** | Sets the width of BP and N, from 0.05 to 4 octaves. It starts at 1. The other types do not use it. |
+| 8 | **IN lamp** | The red lamp lights while the module is in. |
+| 9 | **FLT** | The red key puts the module in or out. It starts in. When it is out, the sound goes straight through. |
+
+#### How to remove rumble at an exact frequency
+
+1. Push the bottom screw, pick the source at RECEIVER, then push the screw again.
+2. Push FLT until the IN lamp lights.
+3. Set TYPE to HP.
+4. Turn FREQ until the screen shows the frequency that you want.
+5. Turn dB/oct up when rumble is left.
+6. At an M470W, pick the .Filtered flow at HEADPHONE and push LISTEN.
+
+**Result:** The tones below the frequency on the screen are gone.
+
+#### How to remove one narrow tone
+
+1. Set TYPE to N.
+2. Turn WIDTH oct to 0.1.
+3. Turn FREQ until the tone disappears.
+4. Turn WIDTH oct up a little when the tone moves.
+
+**Result:** The tone is gone, and the tones beside it stay.
+
+#### If something is wrong
+
+| What you see or hear | Why | What to do |
+|---|---|---|
+| WIDTH oct does nothing. | TYPE is at HP, LP or AP. | Set TYPE to BP or N. |
+| With AP you hear no change. | An all pass keeps all levels and turns only the phase. | Listen to the flow together with a second path of the same sound. |
+| The controls move, but the sound does not change. | You listen to the source flow, or FLT is out. | Pick the .Filtered flow at the listener, and push FLT until its lamp lights. |
+| The face is dark and nothing moves. | The Audio Tap does not run on this computer. | Start the Ward-Beck Audio Tap. |
+<!-- /made:manual -->
+
 ## Front
 
 <!-- made:front -->

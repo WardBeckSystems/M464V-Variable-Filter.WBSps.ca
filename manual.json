@@ -1,0 +1,119 @@
+{
+  "modules": [
+    {
+      "model": "M464V",
+      "name": "Variable Filter",
+      "purpose": "The M464V is one filter with a free frequency, a free slope and five types. Use it when the fixed steps of an M464 do not fit, or when you need a band pass, a notch or an all pass.",
+      "works": "The Audio Tap runs the M464V as an insert on one flow of 1 to 64 channels. The result goes into a new flow, named after the source with .Filtered at the end; the source flow does not change. TYPE selects what the filter does at FREQ. ALIGN selects the shape of its edge, and dB/oct how steep it is.",
+      "controls": [
+        {
+          "name": "RECEIVER",
+          "does": "Selects the flow that the module takes. The drawer also shows the name of the output flow, which ends in .Filtered, and the level bars. The IN bars are above and the OUT bars are below, one bar for each channel.",
+          "where": "In the drawer under the bottom screw"
+        },
+        {
+          "name": "Frequency screen",
+          "does": "Shows the frequency of the filter.",
+          "match": [
+            ".dm-name"
+          ]
+        },
+        {
+          "name": "TYPE",
+          "does": "Selects the filter: HP cuts the lows, LP cuts the highs, BP keeps a band, N removes a band, AP turns only the phase. It starts at HP.",
+          "match": [
+            "type"
+          ]
+        },
+        {
+          "name": "ALIGN",
+          "does": "Selects the shape of the edge: BW (Butterworth), BES (Bessel) or LR (Linkwitz-Riley). It starts at BW.",
+          "match": [
+            "family"
+          ]
+        },
+        {
+          "name": "FREQ",
+          "does": "Sets the frequency, from 10 Hz to 22 kHz. It starts at 80 Hz.",
+          "match": [
+            "hz"
+          ]
+        },
+        {
+          "name": "dB/oct",
+          "does": "Sets how steep the edge is, from 6 to 48 dB for each octave in steps of 6. It starts at 24. LR uses the next step that it has, so 18 becomes 24.",
+          "match": [
+            "slope"
+          ]
+        },
+        {
+          "name": "WIDTH oct",
+          "does": "Sets the width of BP and N, from 0.05 to 4 octaves. It starts at 1. The other types do not use it.",
+          "match": [
+            "width"
+          ]
+        },
+        {
+          "name": "IN lamp",
+          "does": "The red lamp lights while the module is in.",
+          "match": [
+            "[data-ir-lamp=\"lamp\"]"
+          ]
+        },
+        {
+          "name": "FLT",
+          "does": "The red key puts the module in or out. It starts in. When it is out, the sound goes straight through.",
+          "match": [
+            "insert"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "title": "remove rumble at an exact frequency",
+          "steps": [
+            "Push the bottom screw, pick the source at RECEIVER, then push the screw again.",
+            "Push FLT until the IN lamp lights.",
+            "Set TYPE to HP.",
+            "Turn FREQ until the screen shows the frequency that you want.",
+            "Turn dB/oct up when rumble is left.",
+            "At an M470W, pick the .Filtered flow at HEADPHONE and push LISTEN."
+          ],
+          "result": "The tones below the frequency on the screen are gone."
+        },
+        {
+          "title": "remove one narrow tone",
+          "steps": [
+            "Set TYPE to N.",
+            "Turn WIDTH oct to 0.1.",
+            "Turn FREQ until the tone disappears.",
+            "Turn WIDTH oct up a little when the tone moves."
+          ],
+          "result": "The tone is gone, and the tones beside it stay."
+        }
+      ],
+      "faults": [
+        {
+          "sign": "WIDTH oct does nothing.",
+          "cause": "TYPE is at HP, LP or AP.",
+          "remedy": "Set TYPE to BP or N."
+        },
+        {
+          "sign": "With AP you hear no change.",
+          "cause": "An all pass keeps all levels and turns only the phase.",
+          "remedy": "Listen to the flow together with a second path of the same sound."
+        },
+        {
+          "sign": "The controls move, but the sound does not change.",
+          "cause": "You listen to the source flow, or FLT is out.",
+          "remedy": "Pick the .Filtered flow at the listener, and push FLT until its lamp lights."
+        },
+        {
+          "sign": "The face is dark and nothing moves.",
+          "cause": "The Audio Tap does not run on this computer.",
+          "remedy": "Start the Ward-Beck Audio Tap."
+        }
+      ]
+    }
+  ]
+}
