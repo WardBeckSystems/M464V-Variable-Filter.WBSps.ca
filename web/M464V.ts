@@ -57,7 +57,7 @@ export const frequencyText = (hertz: number) => (hertz >= 1000 ? `${(hertz / 100
 /** Makes an M464V face with id `id`. Why: the FILTERS rack puts four in rack 4. */
 export function m464v(id: string): InsertFace {
   return {
-    id, label: 'VARIABLE FILTER', groups: [], panel: PANEL,
+    id, signalType: 'equaliser', label: 'VARIABLE FILTER', groups: [], panel: PANEL,
     html: (settings: Record<string, Setting>) => ({ hz: dotName(frequencyText(+(settings.hz ?? 80)), 8) }),
   };
 }
